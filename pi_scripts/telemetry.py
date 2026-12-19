@@ -12,7 +12,9 @@ def publish_batch(samples, measured_rate_hz):
     device_id = os.getenv("DEVICE_ID", "ecg-pi")
 
     header_name = os.getenv("DEVICE_TOKEN_HEADER", "Authorization")
-    token_prefix = os.getenv("DEVICE_TOKEN_PREFIX", "Bearer ")
+    token_prefix = os.getenv("DEVICE_TOKEN_PREFIX", "Bearer").strip()
+    if token_prefix:
+        token_prefix += " "
     payload = {
         "deviceId": device_id,
         "signal": "ECG",
