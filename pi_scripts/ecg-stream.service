@@ -1,0 +1,14 @@
+[Unit]
+Description=ECG bench signal publisher
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ecg-monitor
+EnvironmentFile=%h/ecg-monitor/device.env
+ExecStart=/usr/bin/python3 %h/ecg-monitor/stream_ecg.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
