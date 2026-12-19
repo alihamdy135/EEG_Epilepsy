@@ -10,3 +10,4 @@ model_training/data/
 model_training/outputs/
 python_app/backend/models/*.joblib
 python_app/backend/models/evaluation.json
+python_app/backend/models/rf_features.json\n
